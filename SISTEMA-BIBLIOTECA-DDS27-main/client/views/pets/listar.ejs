@@ -1,0 +1,62 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center"> 
+            ESTOU NA PÁGINA DE LISTAR OS PETS
+        </h1>
+
+        <!-- BOTÃO PARA PÁGINA DE CADASTRO -->
+        <a href="/pets/cadastrar">
+            <button class="btn-solid theme-accent"> + Novo pet </button>
+        </a>
+
+        <!-- TABELA COM OS DADOS DOS USUÁRIOS -->
+        <table class=" table mt-5 table-bordered border-danger theme-danger fg-primary" >
+            <thead>
+                <tr>
+                    <th scope="col"> Id_pet </th>
+                    <th scope="col"> Nome </th>
+                    <th scope="col"> tipo</th>
+                    <th scope="col"> raca </th>
+                    <th scope="col"> id_pet </th>
+            
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- LAÇO DE REPETIÇÃO PARA INTERAGIR COM A LISTA VINDO DO BACKEND -->
+                <% listaPets.forEach( pet => { %>
+                    <!-- listapets - lista vinda do banco -->
+                    <!-- pet - cada indice da lista "listapets" -->
+                     <tr>
+                        <td> <%= pet.id_pet %>  </td>
+                        <td> <%= pet.nome %> </td>
+                        <td> <%= pet.tipo %> </td>
+                        <td> <%= pet.raca %> </td>
+                        <td> <%= pet.id_usuario %> </td>
+                        <!-- BOTÕES DE AÇÕES -->
+                        <td class="d-flex justify-content-center gap-3">
+                            <!-- BOTÃO DE EDITAR -->
+                            <a href="pets/editar/<%= pet.id_pet %>">
+                                <button class="btn-solid theme-warning"> 
+                                    Editar 
+                                </button>
+                            </a>
+
+                            <!-- BOTÃO DE EXCLUIR -->
+                            <form 
+                                action="pets/deletar/<%= pet.id_pet %>" method="post"
+                                onsubmit="return confirm('Deseja realmente excluir esse usuário?')">
+                                <button type="submit" class="btn-solid theme-danger"> Excluir </button>
+                            </form>
+                        </td>
+                     </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+    </main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<main class="bg-danger container my-2 flex-grow-1">
+    <h1 class="fg-accent fs-6x1">    
+        ESTOU NA PÁGINA DE EDIÇÃO DE PETS
+    </h1>
+
+
+    <div class="d-flex flex-column">
+        <!-- ACTION - FALA A ROTA QUE O BOTAO VAI ENVIAR AS INFORMACÕES -->
+        <form action="/pets/editar/<%= petEditado.id_pet %>" method="post">
+            <div class="form-group">
+                <label for="nome">nome:</label>
+                <input type="text" name="nome" id="nome" required value="<%= petEditado.hora %>">
+            </div>
+
+            <div>
+                <label for="nome">tipo:</label>
+                <input type="text" name="nome" id="nome" required value="<%= petEditado.hora %>">
+            </div>
+
+            <div>
+                <label for="raca">raca:</label>
+                <input type="text" name="raca" id="raca" required value="<%= petEditado.hora %>" >
+            </div>
+            
+            <div>
+                <label for="id_usuario">id_usuario:</label>
+                <input type="number" name="id_usuario" id="id_usuario" required value="<%= petEditado.hora %>">
+            </div>
+            
+            <button type="submit" class="btn-subtle theme-sucess mt-3">Entrar</button>
+    </div>
+</main>
+
+<!-- IMPORTACAO DO FOOTER -->
+<%- include('../partials/footer') %>

@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<main class="bg-danger container my-2 flex-grow-1">
+    <h1 class="fg-accent fs-6x1">    
+        ESTOU NA PÁGINA DE CADASTRO DE CONSULTAS
+    </h1>
+
+
+    <div class="d-flex flex-column">
+        <!-- ACTION - FALA A ROTA QUE O BOTAO VAI ENVIAR AS INFORMACÕES -->
+        <form action="/consultas/cadastrar" method="post">
+            <div class="form-group">
+                <label for="date">Data:</label>
+                <input type="Date" name="Date" id="Date" required >
+            </div>
+
+            <div>
+                <label for="valor">Valor:</label>
+                <input type="number" name="valor" id="valor" required>
+            </div>
+
+            <div>
+                <label for="id_pet">Id Do Pet:</label>
+                <input type="number" name="id_pet" id="id_pet" required>
+            </div>
+            
+            
+            <button type="submit" class="btn-subtle theme-sucess mt-3">Entrar</button>
+        </form>
+    </div>
+</main>
+
+<!-- IMPORTACAO DO FOOTER -->
+<%- include('../partials/footer') %>
