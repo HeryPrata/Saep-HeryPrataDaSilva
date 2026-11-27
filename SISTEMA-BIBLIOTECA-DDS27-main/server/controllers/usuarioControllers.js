@@ -54,6 +54,13 @@ module.exports = {
             // COLETA AS INFORMAÇÕES DO BODY DA REQUISIÇÃO
             const { nome, email, senha, cpf } = req.body
 
+            if (!senha || !cpf) {
+                return res.render("erro", {
+                    erro: null,
+                    mensagem: "Preencha senha e CPF para cadastrar o usuário"
+                })
+            }
+
             const cpfEscondidinho = await bcrypt.hash(cpf, 10)
 
             const senhaT = await bcrypt.hash(senha, 10)

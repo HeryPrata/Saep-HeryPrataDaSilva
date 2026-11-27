@@ -23,13 +23,6 @@
                 <input type="password" name="senha" id="senha" required value="<%= usuarioEditado.senha %>">
             </div>
             
-            <div>
-                <label for="perfil">Perfil:</label>
-                <select name="perfil" id="perfil">
-                    <option value="adm" <%= usuarioEditado.perfil === "adm" ? 'selected' : " " %> >Administrador</option>
-                    <option value="biblioteca" <%= usuarioEditado.perfil === "biblioteca" ? 'selected' : " " %> >Bibliotecaria</option>
-                </select>
-            </div>
             
             <button type="submit" class="btn-subtle theme-sucess mt-3">Entrar</button>
     </div>
